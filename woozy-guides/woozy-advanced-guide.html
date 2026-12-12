@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Woozy Under The Hood — Rae's Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Prata&family=Caveat:wght@400;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --espresso:    #251610;
+  --cream-text:  #f0e7da;
+  --cream-card:  #fbf3e6;
+  --red:         #b0242a;
+  --red-dark:    #7c1a1d;
+  --green:       #3f6b48;
+  --mint:        #8fce9c;
+  --blush:       #e8a0a0;
+  --body-cream:  #2a1712;
+  --secondary:   #9a6a55;
+  --grey:        #c9c9cf;
+  --muted-cream: #c8b6a7;
+  --radius:      12px;
+  --sans:        'Nunito', sans-serif;
+  --display:     'Caprasimo', cursive;
+  --serif:       'Prata', serif;
+  --hand:        'Caveat', cursive;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--espresso); color: var(--cream-text); font-family: var(--sans); font-size: 15px; line-height: 1.75; }
+
+.hero { background: var(--espresso); text-align: center; padding: 5rem 2rem 4rem; position: relative; overflow: hidden; }
+.hero-decor { position: absolute; font-size: 1.4rem; opacity: .7; pointer-events: none; }
+.hero-decor.d1 { top: 1.5rem; left: 2rem; }
+.hero-decor.d2 { top: 2rem; right: 3rem; font-size: .9rem; color: var(--grey); }
+.hero-decor.d3 { bottom: 3rem; left: 4rem; font-size: 1rem; color: var(--blush); }
+.hero-decor.d4 { bottom: 2rem; right: 2rem; color: var(--mint); font-size: 1rem; }
+.back-link { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--hand); font-size: 1rem; color: var(--muted-cream); text-decoration: none; margin-bottom: 1.5rem; transition: color .15s; }
+.back-link:hover { color: var(--blush); }
+.hero-pill { display: inline-block; background: var(--red); color: var(--cream-text); font-family: var(--hand); font-size: 1rem; padding: .35rem 1.1rem; border-radius: 99px; margin-bottom: 1.5rem; border: 2px solid var(--red-dark); }
+.hero h1 { font-family: var(--display); font-size: clamp(2rem, 6vw, 3.6rem); color: var(--cream-text); line-height: 1.1; margin-bottom: .75rem; }
+.hero h1 em { font-style: italic; color: var(--blush); font-family: var(--serif); }
+.hero-sub { font-family: var(--hand); font-size: 1.1rem; color: var(--muted-cream); max-width: 500px; margin: 0 auto; }
+
+.sticky-nav { position: sticky; top: 0; z-index: 100; background: rgba(37,22,16,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(240,231,218,0.1); padding: 0 2rem; display: flex; justify-content: center; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.nav-link { font-family: var(--hand); font-size: .95rem; color: var(--muted-cream); text-decoration: none; padding: .75rem .9rem; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s; }
+.nav-link:hover { color: var(--cream-text); border-bottom-color: var(--red); }
+
+.page-wrap { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+.section { padding: 4rem 0; border-bottom: 1px solid rgba(240,231,218,0.08); text-align: center; }
+.section:last-child { border-bottom: none; }
+.eyebrow { font-family: var(--hand); font-size: .95rem; color: var(--red); margin-bottom: .4rem; }
+.section h2 { font-family: var(--serif); font-size: 1.8rem; color: var(--cream-text); line-height: 1.2; margin-bottom: .85rem; }
+.lead { font-size: 15px; color: var(--muted-cream); max-width: 600px; margin: 0 auto 2rem; line-height: 1.85; text-align: center; }
+.body-text { font-size: 14.5px; color: var(--muted-cream); line-height: 1.85; margin-bottom: 1.25rem; text-align: left; }
+
+.callout { border-radius: var(--radius); padding: 1rem 1.25rem; font-size: 13.5px; line-height: 1.75; margin: 1.5rem auto; display: flex; gap: .75rem; align-items: flex-start; border: 5px solid white; transform: rotate(-0.2deg); text-align: left; }
+.callout-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 90px; height: 90px; }
+.ci {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  stroke-width: 2;
+}
+.callout-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 90px; height: 90px; }
+
+.callout strong { font-weight: 700; display: block; margin-bottom: .15rem; }
+.callout-text { flex: 2; }
+.callout-tip  { background: #e8f5e4; color: #2a4a30; outline: 2px solid var(--green); }
+.callout-tip a { color: var(--green); }
+.callout-warn { background: #fdf3e4; color: #5a3d00; outline: 2px solid var(--secondary); }
+.callout-warn a { color: var(--secondary); }
+.callout-rule { background: var(--cream-card); color: var(--body-cream); outline: 2px solid var(--red-dark); }
+.callout-rule a { color: var(--red-dark); }
+.callout-bad  { background: #fdecea; color: #5a1010; outline: 2px solid var(--red); }
+.callout-bad a { color: var(--red-dark); }
+
+.rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem auto; text-align: left; }
+.rule-card { background: var(--cream-card); border: 5px solid white; outline: 2px solid var(--red-dark); border-radius: var(--radius); padding: 1rem 1.1rem; color: var(--body-cream); transform: rotate(-0.3deg); transition: transform .2s; }
+.rule-card:nth-child(even) { transform: rotate(0.3deg); outline-color: var(--green); }
+.rule-card:hover { transform: rotate(0); }
+.rule-card .rule-head { font-family: var(--hand); font-size: 1rem; font-weight: 700; color: var(--red-dark); margin-bottom: .4rem; }
+.rule-card p { font-size: 13px; color: var(--body-cream); line-height: 1.65; }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem auto; text-align: left; }
+.compare-card { border-radius: var(--radius); overflow: hidden; border: 5px solid white; transform: rotate(-0.3deg); transition: transform .2s; }
+.compare-card:nth-child(2) { transform: rotate(0.3deg); }
+.compare-card:hover { transform: rotate(0); }
+.compare-head { padding: .6rem 1rem; font-family: var(--hand); font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: .4rem; }
+.head-bad  { background: #fdecea; color: var(--red-dark); outline: 2px solid var(--red); }
+.head-good { background: #e8f5e4; color: var(--green); outline: 2px solid var(--green); }
+.compare-body { background: var(--cream-card); padding: .85rem 1rem; font-size: 13px; color: var(--body-cream); line-height: 1.7; font-family: 'Courier New', monospace; white-space: pre-wrap; }
+
+.tracker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem auto; text-align: left; }
+.tracker-card { border-radius: var(--radius); border: 5px solid white; overflow: hidden; background: var(--cream-card); transform: rotate(-0.3deg); transition: transform .2s; }
+.tracker-card:nth-child(even) { transform: rotate(0.3deg); }
+.tracker-card:hover { transform: rotate(0); }
+.tracker-card-head { padding: .65rem 1rem; font-family: var(--hand); font-size: 1rem; font-weight: 700; }
+.th-visible  { background: #e8f5e4; color: var(--green); outline: 2px solid var(--green); }
+.th-hidden   { background: #fdecea; color: var(--red-dark); outline: 2px solid var(--red); }
+.th-hybrid   { background: #fdf3e4; color: var(--secondary); outline: 2px solid var(--secondary); }
+.tracker-card-body { padding: .85rem 1rem; font-size: 13px; color: var(--body-cream); line-height: 1.7; }
+
+.example-block { background: var(--espresso); border: 5px solid white; outline: 2px solid var(--red-dark); border-radius: var(--radius); overflow: hidden; margin: 1.5rem auto; color: var(--cream-text); transform: rotate(-0.2deg); text-align: left; }
+.example-bar { background: rgba(176,36,42,0.3); padding: .5rem 1rem; font-family: var(--hand); font-size: .9rem; color: var(--blush); display: flex; align-items: center; gap: .5rem; }
+.ex-heart { color: var(--red); }
+.example-code { padding: 1rem 1.25rem; font-family: 'Courier New', monospace; font-size: 12.5px; line-height: 1.85; white-space: pre-wrap; color: var(--cream-text); }
+.ex-red    { color: var(--blush); }
+.ex-green  { color: var(--mint); }
+.ex-dim    { color: var(--muted-cream); opacity: .6; }
+
+footer { background: var(--espresso); border-top: 1px solid rgba(240,231,218,0.1); color: var(--muted-cream); text-align: center; padding: 3rem 2rem; font-family: var(--hand); font-size: 1rem; }
+footer a { color: var(--blush); text-decoration: none; }
+footer a:hover { color: var(--cream-text); }
+.footer-title { font-family: var(--serif); font-size: 1.2rem; color: var(--cream-text); margin-bottom: .75rem; }
+.hand-divider { text-align: center; font-family: var(--hand); font-size: 1.1rem; color: var(--secondary); margin: .5rem 0; }
+
+.warn-banner { background: #fdf3e4; color: #5a3d00; border: 5px solid white; outline: 2px solid var(--secondary); border-radius: var(--radius); padding: 1rem 1.25rem; font-size: 13.5px; line-height: 1.75; margin: 2rem auto; max-width: 760px; display: flex; gap: .75rem; align-items: flex-start; transform: rotate(-0.15deg); }
+
+
+@media (max-width: 700px) {
+  .hero-sticker, .hero-sticker-left { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 3.5rem 1.25rem 3rem; }
+  .compare { grid-template-columns: 1fr; }
+  .tracker-grid { grid-template-columns: 1fr; }
+  .rule-grid { grid-template-columns: 1fr; }
+  .page-wrap { padding: 0 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; transform: none !important; } }
+
+.back-link-top { display:inline-flex; }
+.table-wrap { overflow-x:auto; margin:1.5rem auto; -webkit-overflow-scrolling:touch; }
+.data-table { width:100%; border-collapse:separate; border-spacing:0; text-align:left; background:var(--cream-card); color:var(--body-cream); border:5px solid white; outline:2px solid var(--red-dark); border-radius:var(--radius); overflow:hidden; font-size:13px; line-height:1.6; min-width:420px; }
+.data-table th { background:rgba(176,36,42,.12); font-family:var(--hand); font-size:1.05rem; color:var(--red-dark); padding:.6rem .9rem; text-align:left; }
+.data-table td { padding:.6rem .9rem; border-top:1px solid rgba(124,26,29,.15); vertical-align:top; }
+.data-table tr:nth-child(even) td { background:rgba(124,26,29,.04); }
+.steps { text-align:left; margin:1rem auto 1.5rem; padding-left:1.4rem; max-width:640px; color:var(--muted-cream); font-size:14.5px; line-height:1.85; }
+.steps li { margin-bottom:.55rem; padding-left:.25rem; }
+.steps li::marker { color:var(--blush); font-family:var(--hand); font-weight:700; }
+.steps strong, .body-text strong, .bullets strong { color:var(--cream-text); }
+.bullets { text-align:left; margin:1rem auto 1.5rem; padding-left:1.2rem; max-width:640px; color:var(--muted-cream); font-size:14.5px; line-height:1.85; list-style:none; }
+.bullets li { margin-bottom:.5rem; padding-left:.4rem; position:relative; }
+.bullets li::before { content:'\2764'; color:var(--red); font-size:.7rem; position:absolute; left:-1.1rem; top:.35rem; }
+.check-list { list-style:none; text-align:left; max-width:640px; margin:1.25rem auto; padding:0; }
+.check-list li { background:var(--cream-card); color:var(--body-cream); border:5px solid white; outline:2px solid var(--green); border-radius:var(--radius); padding:.7rem 1rem .7rem 2.6rem; margin-bottom:.8rem; position:relative; font-size:13.5px; line-height:1.6; }
+.check-list li::before { content:'\2610'; position:absolute; left:.9rem; top:.55rem; font-size:1.15rem; color:var(--green); }
+.small-note { font-family:var(--hand); font-size:1.05rem; color:var(--secondary); max-width:600px; margin:1rem auto 0; text-align:center; line-height:1.5; }
+.ctr-link a, .body-text a, .lead a { color:var(--blush); }
+.next-card { display:block; text-decoration:none; max-width:520px; margin:1.5rem auto; background:var(--cream-card); color:var(--body-cream); border:5px solid white; outline:2px solid var(--red-dark); border-radius:var(--radius); padding:1rem 1.25rem; transform:rotate(-0.4deg); transition:transform .2s; text-align:left; }
+.next-card:hover { transform:rotate(0); }
+.next-card .nc-title { font-family:var(--display); font-size:1.2rem; color:var(--red-dark); }
+.next-card .nc-sub { font-size:13px; color:var(--body-cream); }
+@media (max-width:600px){ .sticky-nav{ justify-content:flex-start; padding:0 .5rem; } .section{ padding:3rem 0; } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-decor d1">❤</div>
+  <div class="hero-decor d2">✦</div>
+  <div class="hero-decor d3">❤</div>
+  <div class="hero-decor d4">✦</div>
+  <a href="woozy-memory-guide.html" class="back-link">← Beginner guide</a>
+  <div class="hero-pill">advanced guide ❤</div>
+  <h1>Woozy <em>Under</em><br>The Hood</h1>
+  <p class="hero-sub">memory settings, field limits and scene unlocks. everything we tested, what we saw, and what we still don't know.</p>
+</section>
+
+<nav class="sticky-nav">
+  <a href="#memory" class="nav-link">1 Memory Manager</a>
+  <a href="#saw" class="nav-link">2 What we saw</a>
+  <a href="#limits" class="nav-link">3 Field limits</a>
+  <a href="#scenes" class="nav-link">4 Scene Media</a>
+  <a href="#playtest" class="nav-link">5 Playtesting</a>
+  <a href="#gotchas" class="nav-link">6 Gotchas</a>
+  <a href="#checklist" class="nav-link">7 Checklist</a>
+</nav>
+
+<div class="warn-banner">
+  <div class="callout-icon"><img src="../assets/rae-scheming.png" alt="" style="width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.25));display:block;"></div>
+  <div class="callout-text" style="min-width:0;overflow:hidden;">
+    <strong style="font-family:var(--hand);font-size:1rem;display:block;margin-bottom:.15rem">read this first</strong>
+    Woozy doesn't publish how any of this works. Everything below comes from watching real chats, the Memory Manager screen and the create form. It's observation, not official rules, and it can change whenever Woozy updates. Costs and limits drift, so check the screen in front of you.
+  </div>
+</div>
+
+<div class="page-wrap">
+
+<section class="section" id="memory">
+  <div class="eyebrow">1 ❤</div>
+  <h2>The Memory Manager</h2>
+  <p class="lead">Open a chat, tap the ⚙ settings, then <strong>Memory Manager</strong>. Here's what's in it.</p>  <div class="rule-grid">
+    <div class="rule-card">
+      <div class="rule-head">Event Memory</div>
+      <p>Facts saved automatically as you chat. Woozy recalls them by relevance (up to 40 at a time), and only from messages more than about 40 back, since the last 40 are read raw. You can pin, edit or delete each one. There's a pinned counter (0/40) and a "show pinned first" toggle.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head">Relationship Memory</div>
+      <p>A running summary, rewritten every few turns, capped at 1,500 characters. The text is blurred in the UI. There's a Summarize button and manual input. Summarizing can cost more gems, so check the price first.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head">The Memory tab</div>
+      <p>A slider with four settings: x1.0, x1.5, x2 and x2.5, plus an "Apply to all chats" toggle. The page says a higher setting uses more of the conversation when the relationship memory auto-updates, and that it does <em>not</em> affect Event Memory. It can cost more depending on the model.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head">What we didn't test</div>
+      <p>The slider in isolation. We ran one chat at x1.0 and one at x1.5, with different cards, so we can't say what the slider did on its own.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="saw">
+  <div class="eyebrow">2 ❤</div>
+  <h2>What we saw</h2>
+  <p class="lead">Two long chats, both with one of the models Woozy offers. Different characters, different cards, different slider settings. Treat this as observation, not a benchmark.</p>
+<div class="table-wrap"><table class="data-table">
+<thead><tr><th>What we checked</th><th>What came back</th></tr></thead>
+<tbody>
+<tr><td>12 objects planted early, asked about 12 turns later and again ~20 turns later</td><td>12 of 12 both times</td></tr>
+<tr><td>Small specifics from turns 3–12, asked 13–40 turns later</td><td>Wrong or "not sure"</td></tr>
+<tr><td>10 facts planted in turns 1–5, asked 22–26 turns later (x1.5)</td><td>7 right, 3 honest "not sure"</td></tr>
+<tr><td>The 7 right answers vs saved events</td><td>All 7 were saved as events. The 3 misses weren't.</td></tr>
+<tr><td>The summary after ~46 turns</td><td>Right gist, small errors in names and titles</td></tr>
+<tr><td>Event Memory size after ~46 turns</td><td>131 events, including some the bot invented</td></tr>
+</tbody>
+</table></div>
+  <p class="body-text"><strong>What this suggests</strong></p>
+<ul class="bullets">
+  <li>Beyond the last ~40 messages, the character remembers what got saved as an event. If it wasn't saved, it was usually gone.</li>
+  <li>Events favour names, money, objects with a backstory and relationships over decoration.</li>
+  <li>When the bot invents a detail, it can be saved as fact and come back later. Check the list and delete wrong ones.</li>
+  <li>Changing persona or card mid-chat leaves the old details in the history. The new card wins, but expect some leakage.</li>
+  <li>A soft out-of-character question was ignored once. A strict one worked: a plain numbered list, nothing else, "not sure" allowed.</li>
+  <li>Replies stayed roughly the same length, and a few phrases repeated more as the chat went on. That's normal drift, and not a memory problem.</li>
+</ul>
+  <p class="small-note">two chats. one of them had a card swap halfway. please don't quote these as numbers.</p>
+</section>
+
+<section class="section" id="limits">
+  <div class="eyebrow">3 ❤</div>
+  <h2>Field limits</h2>
+  <p class="lead">Checked on the create form in November 2026. Limits change, so check the form.</p>
+<div class="table-wrap"><table class="data-table">
+<thead><tr><th>Field</th><th>Limit</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>50 characters</td><td></td></tr>
+<tr><td>Introduction</td><td>2,000</td><td>Shown at the top of the chat.</td></tr>
+<tr><td>Opening</td><td>3,000</td><td>The scene and dialogue that start the story.</td></tr>
+<tr><td>Prompt</td><td>4,000 free, up to 1,000,000</td><td>Hidden from users. Over 4,000 makes every message cost more.</td></tr>
+<tr><td>Scene Media</td><td>200 slots</td><td>Each is an image plus a description up to 100 characters.</td></tr>
+<tr><td>Creator's Note</td><td>300</td><td>Shown at the bottom of the character page.</td></tr>
+<tr><td>Tags</td><td>15 total</td><td>Genre 1, Relationship &amp; Tropes 3, Mood 3, POV 1, plus custom tags (50 characters each).</td></tr>
+<tr><td>Rating</td><td>SFW or NSFW</td><td>Required. Woozy may change it after review.</td></tr>
+<tr><td>Adult confirmation</td><td>Required tick</td><td>Publish stays disabled until it's ticked.</td></tr>
+</tbody>
+</table></div>
+  <p class="body-text">A long prompt isn't wrong. Just know that each message costs more once you pass 4,000 characters, and decide whether the extra texture is worth it. Don't cut examples just to hit the number.</p>
+</section>
+
+<section class="section" id="scenes">
+  <div class="eyebrow">4 ❤</div>
+  <h2>Scene Media: how image unlocking works</h2>
+  <p class="lead">Each slot is an image plus a short description. When the character's reply fits a <strong>Locked</strong> slot, the image unlocks in that chat.</p>
+<ul class="bullets">
+  <li>Matching is on the <strong>text of the reply</strong>. Tracker stages, labels and reply counts in your prompt do nothing.</li>
+  <li>It's fuzzy and partial. A reply doesn't need to satisfy the whole description.</li>
+  <li>Roughly <strong>one unlock per reply</strong>. If two slots fit, one wins and the other waits.</li>
+  <li>The album is per account, not per chat. A collected image stays collected in new chats.</li>
+  <li>Visible slots still have to be collected in chat. They show on the character page but count as uncollected until the scene appears.</li>
+</ul>
+  <h3 style="font-family:var(--serif);color:var(--cream-text);margin:2rem 0 .75rem;font-size:1.3rem">Descriptions that fire</h3>
+  <div class="rule-grid">
+    <div class="rule-card">
+      <div class="rule-head">1 · One beat, few words</div>
+      <p>"Anselm at your kitchen table." No props, weather, lighting or second location. Every extra detail is another loose anchor.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head">2 · Match the image</div>
+      <p>View every image before you write its description. Describe what it shows, not what you planned.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head">3 · No shared anchors</div>
+      <p>If two slots both say bed, or desk, or armchair, one will steal the other's reply. Check the whole list.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head">4 · No generic gestures</div>
+      <p>"Hand reaching for your face" or "steps closer" happen in nearly every reply, so that slot fires on the wrong scenes.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head">5 · Mind the place words</div>
+      <p>Don't anchor a spicier slot on a place the clean scenes also use. Anchor it on the pose or action, with no common location word. For example: "shirt open at the mirror".</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head">6 · Strong words dominate</div>
+      <p>One loud word can fire a slot on a reply that lacks the scene. Prefer the situation over the strongest word.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head">7 · The character does it</div>
+      <p>A tea slot fired when the character handled the cup, not when tea sat on the table. Write the character as the one acting.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head">8 · Single words don't fire</div>
+      <p>"Rain" or "window" alone didn't. Pair the noun with an action by the character.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head">9 · Delete a slot that steals</div>
+      <p>If one keeps firing on the wrong replies, cut it. Keep the image file in case you want it back.</p>
+    </div>
+  </div>
+  <h3 style="font-family:var(--serif);color:var(--cream-text);margin:2rem 0 .75rem;font-size:1.3rem">Make sure the scene can happen</h3>
+<ul class="bullets">
+  <li>Your prompt and opening must be able to reach the scene. A slot for a scene the story never gets to never fires.</li>
+  <li>A scene mentioned only in dialogue didn't fire. The ones that did matched physical presence (the character in the car, at the door).</li>
+  <li>Time-gated stories (a trial period, a waiting rule) need the story to move past the gate before later slots can fire.</li>
+  <li>Avoid negated actions. "He doesn't beckon you" has the words but didn't count. The slot fired the next turn when he actually did it.</li>
+  <li>A scene that needs a specific action can take a few turns. One miss isn't proof the description is bad.</li>
+</ul>
+<div class="callout callout-rule">
+    <div class="callout-icon"><img src="../assets/coffee.png" alt="" style="width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.25));display:block;"></div>
+    <div class="callout-text" style="min-width:0;overflow:hidden;">
+      <strong>memory and unlocks are separate</strong>
+      Event Memory, the summary and the slider have nothing to do with Scene Media. Unlocks are matched against the reply text only, so pinning a fact or raising the slider won't help a slot fire.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="playtest">
+  <div class="eyebrow">5 ❤</div>
+  <h2>How to playtest</h2>
+  <p class="lead">What worked for us. Plain turns, one aim each.</p>
+<ol class="steps">
+  <li>Publish or save the character, open the chat page, then ⚙ → <strong>Start New Chat</strong>. "Start chatting" on the character page resumes the old chat, which already has its unlocks.</li>
+  <li><strong>Aim one turn at one slot.</strong> Write a plain turn that pushes the scene, like "walk me to the car". That fired every slot on two characters with 9–10 locked images each.</li>
+  <li>Count the unlocks after every reply: the image under the message, or the album page (Collected / Locked). Note which reply fired which slot.</li>
+  <li>If a slot fires early on the wrong reply, read that reply and find the shared words. Reword or delete the slot, then re-test in a fresh chat.</li>
+  <li>Test the quiet, clean scenes too. Stealing usually shows up when a clean reply fires a spicier slot, or the reverse.</li>
+  <li>Budget gems. A full 10-slot run took around 11 messages, and message costs can cost more on some models and change over time. Check before a long run.</li>
+  <li>Don't judge a description from one model. One character on a slower, more cautious model fired 2 of 12 over 11 replies, while others on a different model fired all of theirs. It could be the model, the writing or luck, so retest before you rewrite a whole list.</li>
+</ol>
+</section>
+
+<section class="section" id="gotchas">
+  <div class="eyebrow">6 ❤</div>
+  <h2>Smaller gotchas</h2>
+<ul class="bullets">
+  <li><strong>Quotes inside italics break rendering.</strong> <code>*...* "line" *...*</code> is fine, but a quote <em>inside</em> an asterisk span shows a stray quote and asterisk. Close the italics around spoken lines.</li>
+  <li><strong>Animated covers work.</strong> The cover slot accepts an animated webp and serves it unchanged (a 4–5 MB loop worked). To replace an existing cover, Remove image first, then upload.</li>
+  <li><strong>Re-tick the adult confirmation</strong> every time you re-publish from the edit form.</li>
+  <li><strong>Scene split:</strong> 3 Visible, then the rest Locked, is a good default. The create form notes that characters with Scene Media get more chats.</li>
+  <li><strong>Creator's Note:</strong> 300 characters. Keep it about the character, not about how sessions or memory work.</li>
+  <li><strong>Images:</strong> every image you upload must be your own. No official art, stills or screenshots.</li>
+</ul>
+</section>
+
+<section class="section" id="checklist">
+  <div class="eyebrow">7 ❤</div>
+  <h2>Checklist before you upload</h2>
+<ul class="check-list">
+  <li>Every description is one beat, a few words, and matches its image.</li>
+  <li>No anchor word appears in two slots.</li>
+  <li>No generic gesture slots.</li>
+  <li>Spicier slots don't use a place word the clean scenes use.</li>
+  <li>The prompt and opening can reach every slot's scene.</li>
+  <li>You played a targeted turn for each locked slot in a fresh chat and noted which fired.</li>
+  <li>Key facts are in the card and the opening, written as plain statements with a consequence.</li>
+  <li>You checked the opening for quote and italic rendering, and re-ticked the adult confirmation.</li>
+</ul>
+  <a class="next-card" href="woozy-memory-guide.html">
+    <div class="nc-title">‹ Back to the beginner guide</div>
+    <div class="nc-sub">the short version for chatters and creators</div>
+  </a>
+</section>
+
+</div>
+
+<footer>
+  <div class="footer-title">Woozy Under The Hood ❤</div>
+  <p style="margin-bottom:.75rem">made by <a href="https://github.com/SpicyChatRae">SpicyChatRae</a> · open knowledge, no gatekeeping</p>
+  <div class="hand-divider" style="margin-top:1rem">hot girls teach hot lessons ❤</div>
+</footer>
+
+</body>
+</html>
