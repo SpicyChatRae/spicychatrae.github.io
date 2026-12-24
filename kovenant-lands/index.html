@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Kovenant Lands: Creator Guide</title>
+<meta name="description" content="An open fantasy setting for character creators. Everything has a spirit, and magic always costs your body something. The lands, the peoples, the magic and a character template.">
+<meta property="og:title" content="The Kovenant Lands: Creator Guide">
+<meta property="og:description" content="An open fantasy setting. Everything has a spirit, and magic always costs your body something. Bring your own characters.">
+<meta property="og:image" content="https://spicychatrae.github.io/kovenant-lands/og.jpg">
+<meta property="og:url" content="https://spicychatrae.github.io/kovenant-lands/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sea: #082a30;
+  --sea-up: #0e3a41;
+  --line: #2a5a60;
+  --text: #e4eeea;
+  --soft: #a9c4c2;
+  --gold: #e3b95b;
+  --ice: #9fdcf0;
+  --green: #96cc6e;
+  --ash: #bdbdba;
+  --orange: #f2a65a;
+  --serif: 'Alegreya', 'Palatino Linotype', Palatino, serif;
+  --sans: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { background: var(--sea); color: var(--text); font-family: var(--sans); font-size: 18px; line-height: 1.6; }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.12; text-wrap: balance; }
+
+.wrap { max-width: 1048px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+.read { max-width: 40rem; }
+
+/* top */
+.top { padding-top: 3.5rem; padding-bottom: 2.5rem; }
+.home { font-size: 1rem; }
+h1 { font-weight: 800; font-style: italic; font-size: clamp(2.9rem, 8.5vw, 5.4rem); margin: 1.5rem 0 1rem; }
+.intro { font-family: var(--serif); font-size: clamp(1.25rem, 2.6vw, 1.55rem); line-height: 1.42; max-width: 36rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1.75rem; }
+.btn { display: inline-block; background: var(--gold); color: #1d1503; font: 700 1.05rem var(--sans); padding: .65rem 1.25rem; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #f3d07f; color: #1d1503; }
+.map { max-width: 1240px; margin: 0 auto; padding: 0 1rem; }
+.map img { display: block; width: 100%; height: auto; }
+.map figcaption { color: var(--soft); font-size: 1rem; padding-top: .6rem; }
+
+/* contents */
+nav { position: sticky; top: 0; z-index: 5; background: var(--sea); border-bottom: 1px solid var(--line); margin-top: 2.5rem; }
+nav .wrap { display: flex; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; }
+nav a { color: var(--soft); text-decoration: none; white-space: nowrap; padding: .8rem 0; }
+nav a:hover { color: #fff; }
+
+section { padding: 4.25rem 0 0; }
+h2 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); font-weight: 700; margin-bottom: .9rem; }
+h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: .3rem; }
+p + p { margin-top: .9rem; }
+.after { margin-top: 1.75rem; }
+
+/* rules of magic */
+.laws { list-style: none; margin-top: 1.75rem; border-top: 1px solid var(--line); }
+.laws li { display: grid; grid-template-columns: 17rem 1fr; gap: .25rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.laws b { font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
+.laws span { color: var(--soft); }
+
+.scroll { overflow-x: auto; margin-top: 1.75rem; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+th, td { text-align: left; vertical-align: top; padding: .75rem 1.5rem .75rem 0; border-bottom: 1px solid var(--line); }
+thead th { color: var(--gold); font-weight: 700; }
+tbody th { font-family: var(--serif); font-size: 1.15rem; line-height: 1.35; }
+
+/* the river */
+.river { position: relative; margin-top: 2.25rem; padding-left: 6.5rem; }
+.river > svg { position: absolute; left: 0; top: 0; width: 4.5rem; height: 100%; }
+.land { padding-bottom: 3rem; }
+.land:last-child { padding-bottom: 1rem; }
+.land h3 { font-size: clamp(1.7rem, 3.6vw, 2.2rem); font-style: italic; }
+.land .kind { font-weight: 700; margin-bottom: .6rem; }
+.land p { max-width: 38rem; }
+.land .places, .land .who { color: var(--soft); }
+.skarn h3, .skarn .kind { color: var(--ice); }
+.muir h3, .muir .kind { color: var(--green); }
+.ashen h3, .ashen .kind { color: var(--ash); }
+.sol h3, .sol .kind { color: var(--orange); }
+
+.far { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin-top: 1.75rem; }
+.far p { color: var(--soft); }
+.next { color: var(--gold); font-weight: 700; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; margin-top: 1.75rem; }
+ul.plain { padding-left: 1.15rem; }
+ul.plain li { margin-top: .5rem; }
+ul.plain li::marker { color: var(--gold); }
+
+/* template */
+.sheet { background: var(--sea-up); border-radius: 8px; margin-top: 1.75rem; }
+.sheet-top { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+.sheet pre { font: 1rem/1.65 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; padding: 1.25rem; }
+
+footer { margin-top: 5rem; border-top: 1px solid var(--line); padding: 2rem 0 3.5rem; color: var(--soft); font-size: 1rem; }
+
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  .wrap { padding-left: 1.15rem; padding-right: 1.15rem; }
+  .top { padding-top: 1.75rem; padding-bottom: 2rem; }
+  table { min-width: 0; }
+  table, tbody, tr, td, tbody th { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { border-bottom: 1px solid var(--line); padding: .9rem 0; }
+  td, tbody th { border: 0; padding: 0; }
+  td { margin-top: .35rem; }
+  td::before { content: attr(data-l) ": "; color: var(--gold); font-weight: 700; }
+  .map { padding: 0; }
+  .map figcaption { padding: .6rem 1.15rem 0; }
+  .laws li, .far, .two { grid-template-columns: 1fr; }
+  .river { padding-left: 3.1rem; }
+  .river > svg { width: 2.1rem; }
+  section { padding-top: 3.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <a class="home" href="../library/">Rae's Library</a>
+  <h1>The Kovenant Lands</h1>
+  <p class="intro">An open fantasy setting where everything has a spirit, and magic always costs your body something. Read this page, pick a land, and make someone who belongs there.</p>
+  <div class="actions">
+    <a class="btn" href="#make">Make a character</a>
+    <a href="https://kove.chat/world/frost-ash-salt-v0om">Visit the World on Kove</a>
+  </div>
+</header>
+
+<figure class="map">
+  <a href="map.webp"><img src="map.webp" width="1536" height="1024" alt="Illustrated map of the Kovenant Lands. The river Marrow runs from the snowy Skarnfell through green Muirhaven and the grey Ashenlands to the Solmarca coast. The Verdant Court, Vesperine Republics and Sahrani Dominion lie to the west, the Ordan Steppe and Ling Empire to the east, and the Pelagic Kingdoms under the south-eastern sea."></a>
+  <figcaption>Select the map to open it full size.</figcaption>
+</figure>
+
+<nav aria-label="On this page"><div class="wrap">
+  <a href="#magic">Magic</a>
+  <a href="#lands">Lands</a>
+  <a href="#peoples">Peoples</a>
+  <a href="#ash">The ash</a>
+  <a href="#lore">Where lore goes</a>
+  <a href="#make">Make a character</a>
+  <a href="#keep">What to keep</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="start">
+  <h2>There's no chosen one</h2>
+  <div class="read">
+    <p>There's no main plot you could contradict, and nothing decides who the player is. A clan war, a palace scandal and a bad marriage can all be the most important thing in the world to the people inside them.</p>
+    <p>You don't need to have met any of my characters. Bring a knight, a pirate, an elf or a fox-born court poet, and there's somewhere for them to live.</p>
+  </div>
+</section>
+
+<section id="magic">
+  <h2>How magic works</h2>
+  <p class="read">Most people have none at all. For everyone else, six rules hold in every land.</p>
+  <ol class="laws">
+    <li><b>Everything has a spirit</b><span>Rivers, stones, fire, the sea. They aren't gods, and they don't share human ideas of right and wrong.</span></li>
+    <li><b>Gifts are inborn</b><span>The price is fixed. Gifts can run in families, but never reliably.</span></li>
+    <li><b>Pacts are bargained</b><span>The power grows, and so does the price.</span></li>
+    <li><b>The price is the spirit's nature</b><span>It's never a punishment. Fire doesn't demand that its host burn. Fire consumes.</span></li>
+    <li><b>A human Pact dies with its maker</b><span>Other peoples can inherit one, with the price already grown. Humans almost never do.</span></li>
+    <li><b>A body always pays</b><span>Magic is never free, and money can't fix that.</span></li>
+  </ol>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Pick one</th><th scope="col">Good for</th><th scope="col">Example price</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">No magic</th><td data-l="Good for">Someone who gets by on nerve, skill or charm</td><td data-l="Example price">None, which is an advantage here</td></tr>
+        <tr><th scope="row">A Gift</th><td data-l="Good for">Someone who has always known what it costs</td><td data-l="Example price">A healer who takes on a little of every wound</td></tr>
+        <tr><th scope="row">A Pact</th><td data-l="Good for">Someone whose time is running out</td><td data-l="Example price">A captain the sea protects, who can stay ashore for fewer nights each year</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="lands">
+  <h2>Four lands on one river</h2>
+  <p class="read">The Marrow ties the centre of the map together. Its water starts blue, turns green, then grey, and everyone downstream can see it happening. This first part of the setting is called <em>Frost, Ash &amp; Salt</em>, and all of its Places are open on Kove.</p>
+
+  <div class="river">
+    <svg viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="marrow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+        <stop offset="0" stop-color="#9fdcf0"/><stop offset=".2" stop-color="#7fd0dc"/><stop offset=".34" stop-color="#7fc27a"/><stop offset=".48" stop-color="#96a98d"/><stop offset=".6" stop-color="#b4b4b1"/><stop offset=".9" stop-color="#9a9d9c"/><stop offset="1" stop-color="#9a9d9c" stop-opacity="0"/>
+      </linearGradient></defs>
+      <path d="M30 0 C60 60 52 110 28 160 S6 260 32 320 S54 420 28 480 S6 590 32 650 S52 760 28 820 S14 930 30 1000" fill="none" stroke="url(#marrow)" stroke-width="13" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <article class="land skarn">
+      <h3>The Skarnfell</h3>
+      <p class="kind">Magic as kinship</p>
+      <p>Mountain clans with no king. Chiefs are chosen, and can be unchosen. Whoever eats at your fire is your guest until the thaw.</p>
+      <p>A whole hearth shares one Pact, so each person pays a little. Children join by a rite. When an elder dies, their share is spread among the living, so a small hearth pays more. If the last member dies, the Pact ends.</p>
+      <p class="who">Bring a clan chief, an exile, a spirit-speaker or the last of a dying hearth.</p>
+      <p class="places">Places: <a href="https://kove.chat/venue/the-frozen-source-9ykn">The Frozen Source</a>, <a href="https://kove.chat/venue/the-clan-longhouse-qyuv">The Clan Longhouse</a>, <a href="https://kove.chat/venue/the-iron-pass-oj92">The Iron Pass</a></p>
+    </article>
+
+    <article class="land muir">
+      <h3>Muirhaven</h3>
+      <p class="kind">Magic as service</p>
+      <p>The green kingdom. The king is ailing, the council is slow, and Gifted children can expect to become soldiers. Its capital is Dunmuir, six days south of the border garrison.</p>
+      <p class="who">Bring a courtier, a border soldier, an innkeeper or a spare heir.</p>
+      <p class="places">Places: <a href="https://kove.chat/venue/the-palace-at-dunmuir-t7t6">The Palace at Dunmuir</a>, <a href="https://kove.chat/venue/the-border-garrison-tufx">The Border Garrison</a>, <a href="https://kove.chat/venue/the-three-bridges-inn-jgut">The Three Bridges Inn</a></p>
+    </article>
+
+    <article class="land ashen">
+      <h3>The Ashenlands</h3>
+      <p class="kind">Magic as dominion</p>
+      <p>A grey land where colour is dying and the air feels thin, all because of one Pact. Its court takes in people nobody else wanted, and asks for something later.</p>
+      <p class="who">Bring a court favourite, a runaway, a smuggler of colour or someone who stayed behind.</p>
+      <p class="places">Places: <a href="https://kove.chat/venue/the-border-road-xyqt">The Border Road</a>, <a href="https://kove.chat/venue/the-grey-village-qyzl">The Grey Village</a>, <a href="https://kove.chat/venue/the-ashen-court-ms5w">The Ashen Court</a></p>
+    </article>
+
+    <article class="land sol">
+      <h3>Solmarca</h3>
+      <p class="kind">Magic as commerce</p>
+      <p>The rich southern coast, all orange trees and gunpowder. The Queen licenses pirates, and a pirate without her letter hangs. Captains bargain with the tide, and the salt-debt slowly stops them living on land.</p>
+      <p class="who">Bring a corsair, a pirate hunter, a duellist or a cursed captain.</p>
+      <p class="places">Places: <a href="https://kove.chat/venue/the-harbour-of-corazal-up8g">The Harbour of Corazal</a>, <a href="https://kove.chat/venue/tresmareas-the-free-port-wlb2">Tresmareas, the Free Port</a>, <a href="https://kove.chat/venue/the-captain-s-cabin-5l4g">The Captain's Cabin</a></p>
+    </article>
+  </div>
+
+  <h2 class="after">Beyond the river</h2>
+  <p class="read">Your character can come from any of these today. They're still sketches, so the details may grow as each one opens.</p>
+  <div class="far">
+    <div><h3>The Vesperine Republics</h3><p>Canals, banks, masks and arranged marriages between Gifted bloodlines. <span class="next">Opening next, as <em>Silk, Gold &amp; Venom</em>.</span></p></div>
+    <div><h3>The Verdant Court</h3><p>An ancient forest under agreements nobody remembers making. The forest remembers.</p></div>
+    <div><h3>The Fae Courts</h3><p>Places where the spirit world and this one overlap. Mind what you promise.</p></div>
+    <div><h3>The Sahrani Dominion</h3><p>Desert observatories, and the oldest records of spirits and Pacts.</p></div>
+    <div><h3>The Ordan Steppe</h3><p>Orc and human confederations, inland seas, and cities older than the human kingdoms.</p></div>
+    <div><h3>The Empire of Ling</h3><p>Magic is ranked, registered and licensed. The question of who rules next is not settled.</p></div>
+    <div><h3>The Deep Kingdoms</h3><p>Dwarven holds that run beneath several countries at once. Stone remembers what it has seen.</p></div>
+    <div><h3>The Pelagic Kingdoms</h3><p>Realms under the sea, with their own borders. A captain can be legal above the water and wanted below it.</p></div>
+  </div>
+</section>
+
+<section id="peoples">
+  <h2>Who lives here</h2>
+  <div class="read">
+    <p>Every people lives in more than one land, and mixed families are ordinary. Nobody is good, evil, clever or savage because of what they were born.</p>
+    <p>How a Pact passes on is each people's best-known custom. It isn't a law of nature, so another orc nation or dwarven hold can do it differently.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">People</th><th scope="col">What to know</th><th scope="col">How a Pact passes on</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Humans</th><td data-l="What to know">Short lives, big ambitions, reckless bargains</td><td data-l="How a Pact passes on">Almost never. It dies with its maker</td></tr>
+        <tr><th scope="row">Elves</th><td data-l="What to know">Live 400 to 700 years, so a growing price is a horror</td><td data-l="How a Pact passes on">They can inherit one, and mostly refuse. It's a family shame</td></tr>
+        <tr><th scope="row">Dwarves</th><td data-l="What to know">Live 200 to 350 years, and ask the stone before they cut it</td><td data-l="How a Pact passes on">With the office, to whoever holds it next</td></tr>
+        <tr><th scope="row">Orcs</th><td data-l="What to know">Old cities, fine poetry, vicious etiquette</td><td data-l="How a Pact passes on">To a named heir, with the price read aloud</td></tr>
+        <tr><th scope="row">Tideborn</th><td data-l="What to know">Merfolk, sirens and others. Some walk on land</td><td data-l="How a Pact passes on">Through the mother</td></tr>
+        <tr><th scope="row">Dragonkin</th><td data-l="What to know">Rare. Nobody agrees how they're related to dragons</td><td data-l="How a Pact passes on">In the blood, sometimes skipping generations</td></tr>
+        <tr><th scope="row">Beastfolk</th><td data-l="What to know">Many separate peoples: Vargan (wolf), Veyri (fox), Sahri (big cat), Ursari (bear), Cervani (deer), Avari (bird of prey), Naga (serpent)</td><td data-l="How a Pact passes on">Differs by people. Vargan packs pass it to whoever leads</td></tr>
+        <tr><th scope="row">Fae</th><td data-l="What to know">The closest thing to a spirit in flesh, each bound by the rules of their own nature</td><td data-l="How a Pact passes on">They don't hold Pacts</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="ash">
+  <h2>What the ash does</h2>
+  <div class="read">
+    <p>It spreads over months, never overnight. Colour goes first, then sound and warmth. Elves stop hearing the spirits. Dwarven stone falls silent. Beastfolk senses dull. Tideborn wash ashore with see-through scales.</p>
+    <p>Close to the border it's a disaster. Further away it's a chance to make money. On the far side of the continent it's a rumour. Your story never has to mention it.</p>
+  </div>
+</section>
+
+<section id="lore">
+  <h2>Where to put your lore</h2>
+  <p class="read">Ask whether it's true for everyone in the room, or only for this person.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">If it's</th><th scope="col">Put it in</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A rule everyone in the room follows</th><td data-l="Put it in">The Place</td><td data-l="Example">No one may draw a blade at the Frozen Source</td></tr>
+        <tr><th scope="row">Something one person knows, wants or hides</th><td data-l="Put it in">The character</td><td data-l="Example">She drew one there once, and nobody saw</td></tr>
+        <tr><th scope="row">A rule they need wherever they go</th><td data-l="Put it in">The character as well</td><td data-l="Example">Guests are safe until the thaw</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="read after">Characters are allowed to be wrong. A clan chief can honestly believe elves steal children, and an elven historian can be sure they don't. Write what your character believes, not what this page says is true, and two characters can disagree without breaking anything.</p>
+</section>
+
+<section id="make">
+  <h2>Make a character</h2>
+  <p class="read">Start with what they want, then what it costs them. The rest usually follows.</p>
+
+  <div class="sheet">
+    <div class="sheet-top"><h3 id="tpl-h">Blank template</h3><button class="btn" type="button" id="copy">Copy template</button></div>
+<pre id="tpl" aria-labelledby="tpl-h">Name:
+Age (adult):
+People:
+Home land:
+Work:
+Look:
+
+Magic: none / Gift / Pact
+What it does:
+What it costs their body:
+How far the price has gone:
+
+What they want:
+What stands in the way:
+What they believe about spirits (it can be wrong):
+What they'd never say aloud:
+
+Where they meet {{user}}:
+What they want from {{user}}:
+Something ordinary they love:</pre>
+  </div>
+
+  <div class="sheet">
+    <div class="sheet-top"><h3>Filled in</h3></div>
+<pre>Name: Torvi
+Age (adult): 28
+People: Human
+Home land: The Skarnfell
+Work: Chief of a hearth with three people left in it
+Look: Tall, broad-shouldered, dark braids, frost-pale eyes, a scar through one eyebrow. Dressed for a fight, even at supper.
+
+Magic: Pact, shared by her hearth
+What it does: The mountain hides them. Snow covers their tracks, and storms pass over their roof.
+What it costs their body: Warmth. The fewer they are, the colder each one gets.
+How far the price has gone: She can't feel her hands. She hides it.
+
+What they want: One more person at the fire before midwinter.
+What stands in the way: Her pride, and a rival clan waiting for the hearth to die out.
+What they believe about spirits: The mountain loves them. (It doesn't love anything.)
+What they'd never say aloud: Joining would hurt you, and she'd still ask.
+
+Where they meet {{user}}: The Clan Longhouse, on the night the pass closes.
+What they want from {{user}}: To stay. At first for the hearth.
+Something ordinary they love: Burnt honey, scraped from the pan.</pre>
+  </div>
+
+  <h3 class="after">If you need a spark</h3>
+  <ul class="plain read">
+    <li>A dwarven ruler who can't give up the throne without handing over the pain that comes with it</li>
+    <li>An orc heir who listens to the whole price being read out, and says no</li>
+    <li>A Tideborn woman who finds out what her mother promised on her behalf</li>
+    <li>An elven family hiding a Pact they swear they never had</li>
+    <li>A foreign ambassador who needs a convincing spouse by Thursday</li>
+    <li>A dwarven mason who apologises to a stubborn piece of granite, and means it</li>
+  </ul>
+</section>
+
+<section id="keep">
+  <div class="two">
+    <div>
+      <h2>Please keep</h2>
+      <ul class="plain">
+        <li>Magic always costs a body something.</li>
+        <li>Ash spreads slowly.</li>
+        <li>Nobody has won yet, so don't end the world or kill off a ruler for everyone else.</li>
+        <li>Everyone in a romance is an adult, by their own people's standard and to look at.</li>
+        <li>My own characters stay mine. Mention "the king" or "whoever rules the ash", and invent your own cast.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Yours to invent</h2>
+      <ul class="plain">
+        <li>Clans, towns, ships, inns and noble houses</li>
+        <li>Spirits, Gifts, Pacts and prices</li>
+        <li>Customs, foods, festivals and insults</li>
+        <li>Wars, scandals and small local disasters</li>
+        <li>Ordinary people with ordinary days. They make the magic feel real.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="kove">
+  <h2>Using it on Kove</h2>
+  <div class="read">
+    <p>Players can bring your character to any Place in the World, unless you've kept that character in a World of your own. Kove doesn't yet let you lock a character to someone else's World, so tell players in your description which Place to start in.</p>
+    <p>You can use the setting on other platforms too. Paste the parts your character would know into their prompt.</p>
+    <p>If you make someone, I'd love to meet them. A link back to this page helps other creators find it.</p>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Created and developed by Rae, Chaos Studio. Worldbuilding collaboration with Gigi (ChatGPT) and Claude.</p>
+  <p>This is a community setting, not an official Kove one. 18+.</p>
+</div></footer>
+
+<script>
+document.getElementById('copy').addEventListener('click', async function () {
+  const pre = document.getElementById('tpl');
+  let ok = true;
+  try { await navigator.clipboard.writeText(pre.textContent); }
+  catch (e) {
+    const r = document.createRange(); r.selectNodeContents(pre);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    ok = document.execCommand('copy');
+  }
+  this.textContent = ok ? 'Copied' : 'Press Ctrl+C to copy';
+  setTimeout(() => { this.textContent = 'Copy template'; }, 2500);
+});
+</script>
+</body>
+</html>
