@@ -7,10 +7,14 @@
 <meta name="description" content="An open fantasy setting for character creators. Everything has a spirit, and magic always costs your body something. The lands, the peoples, the magic and a character template.">
 <meta property="og:title" content="The Kovenant Lands: Creator Guide">
 <meta property="og:description" content="An open fantasy setting. Everything has a spirit, and magic always costs your body something. Bring your own characters.">
-<meta property="og:image" content="https://spicychatrae.github.io/kovenant-lands/og.jpg">
+<meta property="og:image" content="https://spicychatrae.github.io/kovenant-lands/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A painted map of the Kovenant Lands on a wooden table by a fire, with a tabby cat asleep on its corner.">
 <meta property="og:url" content="https://spicychatrae.github.io/kovenant-lands/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spicychatrae.github.io/kovenant-lands/og-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -41,14 +45,19 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.12; text-wrap: balance; }
 .read { max-width: 40rem; }
 
 /* top */
-.top { padding-top: 3.5rem; padding-bottom: 2.5rem; }
+.bar { padding-top: .8rem; padding-bottom: .8rem; }
+.cover img { display: block; width: 100%; max-width: 1586px; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 8%; margin: 0 auto; }
+.top { padding-top: 2.25rem; }
 .home { font-size: 1rem; }
-h1 { font-weight: 800; font-style: italic; font-size: clamp(2.9rem, 8.5vw, 5.4rem); margin: 1.5rem 0 1rem; }
+h1 { font-weight: 800; font-style: italic; font-size: clamp(2.9rem, 8.5vw, 5.4rem); margin: 0 0 1rem; }
 .intro { font-family: var(--serif); font-size: clamp(1.25rem, 2.6vw, 1.55rem); line-height: 1.42; max-width: 36rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1.75rem; }
 .btn { display: inline-block; background: var(--gold); color: #1d1503; font: 700 1.05rem var(--sans); padding: .65rem 1.25rem; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
 .btn:hover { background: #f3d07f; color: #1d1503; }
-.map { max-width: 1240px; margin: 0 auto; padding: 0 1rem; }
+.map { margin: 0; }
+h2.mapped { margin-top: 2.5rem; }
+/* wide screens: the title is in the cover art */
+@media (min-width: 701px) { h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 .map img { display: block; width: 100%; height: auto; }
 .map figcaption { color: var(--soft); font-size: 1rem; padding-top: .6rem; }
 
@@ -109,7 +118,8 @@ footer { margin-top: 5rem; border-top: 1px solid var(--line); padding: 2rem 0 3.
 @media (max-width: 700px) {
   body { font-size: 17px; }
   .wrap { padding-left: 1.15rem; padding-right: 1.15rem; }
-  .top { padding-top: 1.75rem; padding-bottom: 2rem; }
+  .top { padding-top: 1.5rem; }
+  .cover img { aspect-ratio: 986 / 740; }
   table { min-width: 0; }
   table, tbody, tr, td, tbody th { display: block; }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -117,7 +127,7 @@ footer { margin-top: 5rem; border-top: 1px solid var(--line); padding: 2rem 0 3.
   td, tbody th { border: 0; padding: 0; }
   td { margin-top: .35rem; }
   td::before { content: attr(data-l) ": "; color: var(--gold); font-weight: 700; }
-  .map { padding: 0; }
+  .map { margin: 0 -1.15rem; }
   .map figcaption { padding: .6rem 1.15rem 0; }
   .laws li, .far, .two { grid-template-columns: 1fr; }
   .river { padding-left: 3.1rem; }
@@ -129,8 +139,14 @@ footer { margin-top: 5rem; border-top: 1px solid var(--line); padding: 2rem 0 3.
 </head>
 <body>
 
+<div class="wrap bar"><a class="home" href="../library/">Rae's Library</a></div>
+
+<picture class="cover">
+  <source media="(max-width: 700px)" srcset="cover-phone.webp" width="986" height="740">
+  <img src="cover.webp" width="1586" height="992" alt="A painted map of the Kovenant Lands lies on a dark wooden table beside a wax-sealed letter and brass dividers. A tabby cat is asleep on its top corner, with a fire burning behind.">
+</picture>
+
 <header class="top wrap">
-  <a class="home" href="../library/">Rae's Library</a>
   <h1>The Kovenant Lands</h1>
   <p class="intro">An open fantasy setting where everything has a spirit, and magic always costs your body something. Read this page, pick a land, and make someone who belongs there.</p>
   <div class="actions">
@@ -138,11 +154,6 @@ footer { margin-top: 5rem; border-top: 1px solid var(--line); padding: 2rem 0 3.
     <a href="https://kove.chat/world/frost-ash-salt-v0om">Visit the World on Kove</a>
   </div>
 </header>
-
-<figure class="map">
-  <a href="map.webp"><img src="map.webp" width="1536" height="1024" alt="Illustrated map of the Kovenant Lands. The river Marrow runs from the snowy Skarnfell through green Muirhaven and the grey Ashenlands to the Solmarca coast. The Verdant Court, Vesperine Republics and Sahrani Dominion lie to the west, the Ordan Steppe and Ling Empire to the east, and the Pelagic Kingdoms under the south-eastern sea."></a>
-  <figcaption>Select the map to open it full size.</figcaption>
-</figure>
 
 <nav aria-label="On this page"><div class="wrap">
   <a href="#magic">Magic</a>
@@ -188,7 +199,11 @@ footer { margin-top: 5rem; border-top: 1px solid var(--line); padding: 2rem 0 3.
 </section>
 
 <section id="lands">
-  <h2>Four lands on one river</h2>
+  <figure class="map">
+    <a href="map.webp"><img loading="lazy" src="map.webp" width="1536" height="1024" alt="Illustrated map of the Kovenant Lands. The river Marrow runs from the snowy Skarnfell through green Muirhaven and the grey Ashenlands to the Solmarca coast. The Verdant Court, Vesperine Republics and Sahrani Dominion lie to the west, the Ordan Steppe and Ling Empire to the east, and the Pelagic Kingdoms under the south-eastern sea."></a>
+    <figcaption>Select the map to open it full size.</figcaption>
+  </figure>
+  <h2 class="mapped">Four lands on one river</h2>
   <p class="read">The Marrow ties the centre of the map together. Its water starts blue, turns green, then grey, and everyone downstream can see it happening. This first part of the setting is called <em>Frost, Ash &amp; Salt</em>, and all of its Places are open on Kove.</p>
 
   <div class="river">
